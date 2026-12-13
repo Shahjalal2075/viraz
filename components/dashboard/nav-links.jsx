@@ -2,10 +2,18 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, KeyRound, Users } from "lucide-react";
+import { Home, KeyRound, MapPin, Settings, Truck, Users, Wallet } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const ICONS = { home: Home, key: KeyRound, users: Users };
+const ICONS = {
+  home: Home,
+  key: KeyRound,
+  users: Users,
+  settings: Settings,
+  map: MapPin,
+  truck: Truck,
+  wallet: Wallet,
+};
 
 export function NavLinks({ items }) {
   const pathname = usePathname();
