@@ -60,6 +60,10 @@ export function SignupForm({ divisions }) {
         <Link href="/login" className="text-primary hover:underline">
           Log in
         </Link>
+        {" · "}
+        <Link href="/vendor-register" className="text-primary hover:underline">
+          Sell on Viraz
+        </Link>
       </p>
     </form>
   );

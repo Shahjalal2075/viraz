@@ -8,7 +8,7 @@ import { DashboardShell } from "@/components/dashboard/dashboard-shell";
 async function Guarded({ roles, children }) {
   const user = await requireRole(...roles);
   return (
-    <DashboardShell user={user} nav={navFor(user.role)}>
+    <DashboardShell user={user} nav={navFor(user)}>
       {children}
     </DashboardShell>
   );

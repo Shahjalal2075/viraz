@@ -10,6 +10,19 @@ Multi-vendor e-commerce for Bangladesh. Next.js 16 (App Router, JavaScript), Tai
 4. `npm run db:seed` (default settings + the first Super Admin; safe to run again)
 5. `npm run dev` then open http://localhost:3000
 
+## Cloudinary (pictures)
+
+All pictures (shop logo/banner, NID/trade license, product pictures, banners, category/brand/offer pictures) go to Cloudinary. Pictures are uploaded straight from the browser with a signature made by the server (signed upload). Nothing to turn on in Cloudinary: just put these in `.env` and in Vercel:
+
+```
+CLOUDINARY_CLOUD_NAME=...
+CLOUDINARY_API_KEY=...
+CLOUDINARY_API_SECRET=...
+```
+
+Vendor NID / trade license pictures are uploaded as **private** (authenticated) images. Only the admin gets a signed link to open them.
+Product pictures added by CSV (`image_url`) stay on their own link and are not copied to Cloudinary.
+
 ## Updating to a newer zip (keep your data)
 
 1. Unzip the new zip **over your existing project folder** (replace files). Do not delete the folder, so `.env`, `node_modules` and `prisma/migrations` stay.
@@ -34,11 +47,11 @@ Multi-vendor e-commerce for Bangladesh. Next.js 16 (App Router, JavaScript), Tai
 | Role | Dashboard |
 | --- | --- |
 | Super Admin, Admin | `/admin` (settings, locations, delivery charges, payment accounts, password resets; admins: Super Admin only) |
-| Vendor | `/vendor` |
+| Vendor | `/vendor` (apply for a shop, products, offers, shop settings) |
 | Delivery Man | `/delivery` |
 | Customer | `/account` |
 
-Public pages: `/`, `/login`, `/signup`, `/forgot-password`.
+Public pages: `/`, `/login`, `/signup`, `/vendor-register`, `/forgot-password`.
 
 ## Deploy on Vercel
 

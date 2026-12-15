@@ -53,6 +53,14 @@ async function seedSettings() {
   console.log("Settings seeded");
 }
 
+// The only two attributes: "Size" and "Color". Admin adds their values (S, M, L / Red, Blue...) in the panel.
+async function seedAttributes() {
+  for (const name of ["Size", "Color"]) {
+    await prisma.attribute.upsert({ where: { name }, update: {}, create: { name } });
+  }
+  console.log("Attributes seeded");
+}
+
 async function seedSuperAdmin() {
   const {
     SUPER_ADMIN_NAME,
@@ -96,6 +104,7 @@ async function seedSuperAdmin() {
 
 async function main() {
   await seedSettings();
+  await seedAttributes();
   await seedSuperAdmin();
 }
 

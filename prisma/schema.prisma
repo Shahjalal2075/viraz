@@ -285,7 +285,9 @@ model Vendor {
   shopName    String
   slug        String  @unique
   logoUrl     String?
+  logoPublicId String?
   bannerUrl   String?
+  bannerPublicId String?
   description String? @db.Text
   policy      String? @db.Text
 
@@ -305,6 +307,7 @@ model Vendor {
   documentType   DocumentType
   documentNumber String?
   documentUrl    String?
+  documentPublicId String? // private (authenticated) Cloudinary picture
 
   status         VendorStatus @default(PENDING)
   rejectReason   String?
@@ -321,6 +324,7 @@ model Vendor {
   subOrders     SubOrder[]
   payouts       VendorPayout[]
   ledgerEntries VendorLedgerEntry[]
+  offers        Offer[]
 
   @@index([status])
   @@index([districtId])
@@ -419,7 +423,7 @@ model ProductImage {
   id        String @id @default(cuid())
   productId String
   url       String
-  publicId  String // Cloudinary public_id (for delete)
+  publicId  String? // Cloudinary public_id (null = external link, e.g. from CSV)
   position  Int    @default(0)
 
   product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
@@ -452,6 +456,7 @@ model ProductVariant {
 // NOTE: exact offer behavior will be confirmed in step 4 (Vendor + Product).
 model Offer {
   id            String       @id @default(cuid())
+  vendorId      String? // null = admin offer, otherwise a vendor's own offer
   title         String
   imageUrl      String?
   discountType  DiscountType
@@ -462,6 +467,8 @@ model Offer {
   createdAt     DateTime     @default(now())
 
   products Product[]
+
+  vendor Vendor? @relation(fields: [vendorId], references: [id], onDelete: Cascade)
 }
 
 model Banner {

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, KeyRound, MapPin, Settings, Truck, Users, Wallet } from "lucide-react";
+import { BadgeCheck, Home, Image as ImageIcon, KeyRound, Layers, MapPin, Package, Palette, Settings, Store, Tag, Truck, Users, Wallet } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const ICONS = {
@@ -13,6 +13,13 @@ const ICONS = {
   map: MapPin,
   truck: Truck,
   wallet: Wallet,
+  store: Store,
+  package: Package,
+  tag: Tag,
+  image: ImageIcon,
+  layers: Layers,
+  badge: BadgeCheck,
+  palette: Palette,
 };
 
 export function NavLinks({ items }) {
@@ -20,6 +27,13 @@ export function NavLinks({ items }) {
   return (
     <nav className="flex gap-1 overflow-x-auto md:flex-col md:overflow-visible" aria-label="Dashboard">
       {items.map((item) => {
+        if (item.heading) {
+          return (
+            <p key={`h-${item.heading}`} className="hidden px-3 pb-1 pt-4 text-xs font-semibold uppercase tracking-wide text-muted-foreground md:block">
+              {item.heading}
+            </p>
+          );
+        }
         const Icon = ICONS[item.icon] ?? Home;
         const active = item.exact
           ? pathname === item.href

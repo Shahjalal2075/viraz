@@ -22,6 +22,9 @@ async function AuthLinks() {
       <Button asChild variant="outline">
         <Link href="/signup">Create account</Link>
       </Button>
+      <Button asChild variant="ghost">
+        <Link href="/vendor-register">Sell on Viraz</Link>
+      </Button>
     </div>
   );
 }
